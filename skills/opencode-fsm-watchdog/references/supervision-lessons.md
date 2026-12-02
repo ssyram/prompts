@@ -42,5 +42,6 @@ Done-evidence ≠ user acceptance; silence ≠ approval; watchdog reports and in
 
 The bare TUI entry stays the daily product form. Supervised long lanes launch as `opencode serve` with progress read through the observer, because TUI has no OpenCode HTTP server: the stop-hook judge, recover, and FAILURE exits are all dead in that form (3,113-message feedback loop, two orphan lockups requiring manual release). Never switch the daily entry to work around this; never modify OC/FSM source to fix the TUI gaps.
 
+## Recognize the TUI stop-hook loop (framework gap, not agent fault)
 
 When the subject runs as OpenCode TUI (no HTTP server), the FSM stop-hook judge cannot call back into OpenCode: `runHook` injects `OPENCODE_SERVER_URL` only when the plugin received a `serverUrl`, which exists only in `opencode serve` mode. The judge fails, the soft-gate exit-code policy turns it into a block, and the block reason is fed back to the agent as a continuation message — a self-sustaining loop (3,113 identical injections, ~62k generated tokens in one run). Signature: repeated "FSM Stop 分析未能形成合法判定 … Connect" user messages every few seconds while the agent tries to finish. Do not blame the agent and do not count these as subject messages; either run the lane as `opencode serve` or surface the framework gap. Never modify OC/FSM source to fix it.
